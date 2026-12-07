@@ -54,7 +54,7 @@ def validate_documents(documents: pd.DataFrame) -> pd.DataFrame:
     missing = required.difference(documents.columns)
     if missing:
         raise ValueError(
-            "O CSV precisa ter as colunas obrigatorias: titulo e conteudo. "
+            "A base precisa ter os campos obrigatorios: titulo e conteudo. "
             f"Colunas ausentes: {', '.join(sorted(missing))}."
         )
 

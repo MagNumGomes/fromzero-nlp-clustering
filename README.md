@@ -13,7 +13,17 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-Escolha a representacao e o numero de grupos na barra lateral. Para analisar outra base, envie um CSV com as colunas `titulo` e `conteudo`; uma coluna opcional `area_referencia` pode ser exibida para apoiar a interpretacao, mas nao participa do agrupamento. A base incluida em `dados/trilhas_aprendizagem.csv` e demonstrativa e contem 24 descricoes preparadas para a atividade, distribuidas por temas de programacao, web, dados, IA, nuvem e seguranca.
+Escolha a representacao e o numero de grupos na barra lateral. Para analisar outra base, envie um JSON com os campos `titulo` e `conteudo`; o campo opcional `area_referencia` pode ser exibido para apoiar a interpretacao, mas nao participa do agrupamento. Sao necessarios pelo menos tres documentos validos. A base incluida em `dados/trilhas_aprendizagem.json` e demonstrativa e contem 24 descricoes preparadas para a atividade, distribuidas por temas de programacao, web, dados, IA, nuvem e seguranca. Os resultados tambem podem ser baixados em JSON.
+
+O JSON deve conter uma lista de objetos, por exemplo:
+
+```json
+[
+  {"titulo": "Python", "conteudo": "Variaveis e funcoes"},
+  {"titulo": "Web", "conteudo": "HTML e CSS"},
+  {"titulo": "Dados", "conteudo": "Analise de dados"}
+]
+```
 
 ## Metodo
 

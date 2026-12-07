@@ -3,14 +3,14 @@ from __future__ import annotations
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-import pandas as pd
 import streamlit as st
 from scipy.cluster.hierarchy import dendrogram
 from sklearn.decomposition import PCA
 
-from clusterizacao import cluster_documents, top_terms, validate_documents
+from carregamento import load_documents
+from clusterizacao import cluster_documents, top_terms
 
-DATA_PATH = Path(__file__).parent / "dados" / "trilhas_aprendizagem.csv"
+DATA_PATH = Path(__file__).parent / "dados" / "trilhas_aprendizagem.json"
 
 st.set_page_config(
     page_title="FromZero | Agrupamento de trilhas",
@@ -25,21 +25,22 @@ st.markdown(
 )
 st.info(
     "A base incluida e demonstrativa: seus textos foram preparados para esta "
-    "atividade, nao sao avaliacoes reais de cursos. Envie um CSV para analisar "
+    "atividade, nao sao avaliacoes reais de cursos. Envie um JSON para analisar "
     "seus proprios documentos."
 )
 
 uploaded_file = st.sidebar.file_uploader(
-    "Usar outra base (CSV)", type=["csv"], help="Colunas obrigatorias: titulo e conteudo."
+    "Usar outra base (JSON)",
+    type=["json"],
+    help="Campos obrigatorios: titulo e conteudo. O JSON deve ser uma lista de objetos.",
 )
 try:
-    source = (
-        pd.read_csv(uploaded_file)
-        if uploaded_file is not None
-        else pd.read_csv(DATA_PATH)
-    )
-    source = validate_documents(source)
-except (OSError, pd.errors.ParserError, UnicodeDecodeError, ValueError) as error:
+    if uploaded_file is not None:
+        source = load_documents(uploaded_file)
+    else:
+        with DATA_PATH.open("rb") as default_file:
+            source = load_documents(default_file)
+except (OSError, UnicodeDecodeError, ValueError) as error:
     st.error(f"Nao foi possivel carregar a base: {error}")
     st.stop()
 
@@ -158,10 +159,12 @@ for group_id, group in result.documents.groupby("grupo", sort=True):
             hide_index=True,
         )
 
-download_data = result.documents.to_csv(index=False).encode("utf-8-sig")
+download_data = result.documents.to_json(
+    orient="records", force_ascii=False, indent=2
+).encode("utf-8")
 st.download_button(
-    "Baixar resultado em CSV",
+    "Baixar resultado em JSON",
     data=download_data,
-    file_name="trilhas_agrupadas_fromzero.csv",
-    mime="text/csv",
+    file_name="trilhas_agrupadas_fromzero.json",
+    mime="application/json",
 )
