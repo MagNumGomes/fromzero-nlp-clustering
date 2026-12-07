@@ -1,4 +1,4 @@
-# FromZero — agrupamento de trilhas de aprendizagem
+# FR0M_ZER0 — agrupamento de trilhas de aprendizagem
 
 Aplicacao didatica de agrupamento hierarquico aglomerativo com o criterio de Ward. A interface permite comparar duas representacoes textuais — TF-IDF e Word2Vec — e visualizar os grupos em um dendrograma e em uma projecao PCA.
 
@@ -34,12 +34,6 @@ O JSON deve conter uma lista de objetos, por exemplo:
 5. Exibe uma silhouette euclidiana, o dendrograma, uma projecao PCA e os documentos de cada grupo.
 
 Ward une os grupos cuja fusao causa o menor aumento da variancia intragrupo. A silhouette e uma medida indicativa de coesao e separacao, nao uma validacao semantica. A projecao PCA e apenas visual: as coordenadas em duas dimensoes nao sao as distancias usadas na clusterizacao. O Word2Vec aqui e treinado na propria base; em um corpus pequeno, seus vetores sao demonstrativos e nao devem ser tratados como representacoes semanticas gerais.
-
-## Testes
-
-```powershell
-python -m unittest -v
-```
 
 ## Referencia didatica
 
